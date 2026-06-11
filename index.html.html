@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI MVPs & Acceptance Criteria: Interactive Study Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f7ff',
+                            100: '#ebf0ff',
+                            600: '#3b82f6',
+                            700: '#2563eb',
+                            800: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- jsPDF library for client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* 3D Flip Card Styles */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Navigation & Author Banner -->
+    <header class="bg-gradient-to-r from-primary-900 to-secondary-700 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Meta -->
+            <div class="flex flex-wrap justify-between items-center gap-4 border-b border-white/10 pb-6 mb-6">
+                <div>
+                    <span class="bg-primary-600/30 text-sky-200 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full border border-sky-400/20">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i> AIBV Module 9 Workshop 1
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 text-white">
+                        AI Minimum Viable Products & Acceptance Criteria
+                    </h1>
+                    <p class="text-sky-100 text-lg mt-1 font-medium max-w-3xl">
+                        A Comprehensive Interactive Study Guide & Active Learning Platform
+                    </p>
+                </div>
+                <!-- Author block -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 flex items-center gap-3">
+                    <div class="bg-white/20 h-10 w-10 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                        AT
+                    </div>
+                    <div>
+                        <p class="text-xs text-sky-200 font-semibold uppercase tracking-wider">Author</p>
+                        <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-sky-300 transition flex items-center gap-1.5">
+                            Anmoal Thethi <i class="fa-brands fa-linkedin text-sky-400 text-base"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objectives Panel -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-primary-950/40 rounded-2xl p-6 border border-white/5">
+                <div class="flex gap-3">
+                    <div class="text-sky-400 text-2xl mt-0.5"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white">Deepen Core Knowledge</h4>
+                        <p class="text-xs text-sky-200 mt-1">Challenge your cognitive models by interfacing directly with key theories including Eric Ries, BDD, and the EU AI Act framework.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 border-t md:border-t-0 md:border-x border-white/10 pt-4 md:pt-0 md:px-6">
+                    <div class="text-sky-400 text-2xl mt-0.5"><i class="fa-solid fa-gamepad"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white">Active Practice</h4>
+                        <p class="text-xs text-sky-200 mt-1">Ditch static reading. Engage in visual matching matrices, flashcards, active short-answer validation, and real-time interactive MCQs.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 border-t md:border-t-0 pt-4 md:pt-0">
+                    <div class="text-sky-400 text-2xl mt-0.5"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div>
+                        <h4 class="font-semibold text-white">Consolidate & Export</h4>
+                        <p class="text-xs text-sky-200 mt-1">Review your score logs, analyze custom feedback mechanisms, and download your entire work history as a comprehensive PDF report.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Persistent Breadcrumb/Navigation Menu -->
+    <nav class="sticky top-0 bg-white shadow-md border-b border-slate-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 overflow-x-auto whitespace-nowrap scrollbar-none">
+                <div class="flex items-center space-x-1 sm:space-x-2 text-sm text-slate-500 py-1">
+                    <span class="font-semibold text-primary-900 flex items-center gap-1">
+                        <i class="fa-solid fa-compass"></i> Study Roadmap:
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                    <a href="#section-flashcards" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-primary-700 transition font-medium">
+                        <i class="fa-solid fa-clone mr-1"></i> Key Flashcards
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                    <a href="#section-glossary" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-primary-700 transition font-medium">
+                        <i class="fa-solid fa-book-open mr-1"></i> Glossary
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                    <a href="#section-game" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-primary-700 transition font-medium">
+                        <i class="fa-solid fa-puzzle-piece mr-1"></i> Term Matcher
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                    <a href="#section-short-answers" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-primary-700 transition font-medium">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Short Answers
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                    <a href="#section-mcq" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-primary-700 transition font-medium">
+                        <i class="fa-solid fa-circle-question mr-1"></i> MCQ Carousel
+                    </a>
+                </div>
+                <div class="pl-4">
+                    <a href="#section-export" class="bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition shadow flex items-center gap-1">
+                        <i class="fa-solid fa-download"></i> Save Progress
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-grow space-y-12">
+
+        <!-- Global Status / Notification Bar -->
+        <div id="toast-container" class="hidden max-w-md w-full bg-slate-900 text-white shadow-2xl rounded-xl p-4 fixed bottom-5 right-5 z-50 flex items-center gap-3 transition-all duration-300 transform translate-y-10 opacity-0">
+            <span class="text-xl text-teal-400"><i id="toast-icon" class="fa-solid fa-circle-check"></i></span>
+            <div class="flex-grow">
+                <p id="toast-message" class="text-sm font-medium"></p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- SECTION 1: KEY FLASHCARDS -->
+        <section id="section-flashcards" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="p-3 bg-indigo-50 text-indigo-600 rounded-xl"><i class="fa-solid fa-clone text-xl"></i></span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-950">1. Core Concepts Flashcards</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            <span class="font-semibold text-primary-600"><i class="fa-solid fa-hand-pointer animate-pulse"></i> Interactive Task:</span> 
+                            Click on any card to flip it and reveal the corresponding deep-dive concept explanations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card h-48 cursor-pointer rounded-xl" onclick="toggleFlip(this)">
+                    <div class="flip-card-inner rounded-xl shadow-md border border-slate-100 bg-slate-50">
+                        <div class="flip-card-front p-5 flex flex-col justify-between rounded-xl bg-white">
+                            <div class="text-slate-400 text-xs font-bold tracking-wider uppercase">Model Philosophy</div>
+                            <div class="text-slate-900 font-extrabold text-base px-2">Minimum Viable Product (MVP)</div>
+                            <div class="text-indigo-600 text-xs font-medium"><i class="fa-solid fa-rotate mr-1"></i> Click to Flip</div>
+                        </div>
+                        <div class="flip-card-back p-5 flex flex-col justify-center rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-950 text-white overflow-y-auto">
+                            <p class="text-sm leading-relaxed font-medium">The simplest version of a product built to harvest the maximum amount of validated user learning with minimal resources.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-48 cursor-pointer rounded-xl" onclick="toggleFlip(this)">
+                    <div class="flip-card-inner rounded-xl shadow-md border border-slate-100 bg-slate-50">
+                        <div class="flip-card-front p-5 flex flex-col justify-between rounded-xl bg-white">
+                            <div class="text-slate-400 text-xs font-bold tracking-wider uppercase">Framework Specification</div>
+                            <div class="text-slate-900 font-extrabold text-base px-2">Given / When / Then</div>
+                            <div class="text-indigo-600 text-xs font-medium"><i class="fa-solid fa-rotate mr-1"></i> Click to Flip</div>
+                        </div>
+                        <div class="flip-card-back p-5 flex flex-col justify-center rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-950 text-white overflow-y-auto">
+                            <p class="text-sm leading-relaxed font-medium">BDD standard: <span class="text-teal-300 font-bold">Given</span> (preconditions), <span class="text-teal-300 font-bold">When</span> (user actions), and <span class="text-teal-300 font-bold">Then</span> (expected outcomes).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-48 cursor-pointer rounded-xl" onclick="toggleFlip(this)">
+                    <div class="flip-card-inner rounded-xl shadow-md border border-slate-100 bg-slate-50">
+                        <div class="flip-card-front p-5 flex flex-col justify-between rounded-xl bg-white">
+                            <div class="text-slate-400 text-xs font-bold tracking-wider uppercase">Risk Categorization</div>
+                            <div class="text-slate-900 font-extrabold text-base px-2">High-Risk vs Unacceptable Risk</div>
+                            <div class="text-indigo-600 text-xs font-medium"><i class="fa-solid fa-rotate mr-1"></i> Click to Flip</div>
+                        </div>
+                        <div class="flip-card-back p-5 flex flex-col justify-center rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-950 text-white overflow-y-auto">
+                            <p class="text-sm leading-relaxed font-medium"><span class="text-amber-300 font-bold">High:</span> Heavily regulated systems (safety/rights impact). <span class="text-rose-400 font-bold">Unacceptable:</span> Banned applications (social scoring).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card h-48 cursor-pointer rounded-xl" onclick="toggleFlip(this)">
+                    <div class="flip-card-inner rounded-xl shadow-md border border-slate-100 bg-slate-50">
+                        <div class="flip-card-front p-5 flex flex-col justify-between rounded-xl bg-white">
+                            <div class="text-slate-400 text-xs font-bold tracking-wider uppercase">Change Management</div>
+                            <div class="text-slate-900 font-extrabold text-base px-2">ADKAR Stages</div>
+                            <div class="text-indigo-600 text-xs font-medium"><i class="fa-solid fa-rotate mr-1"></i> Click to Flip</div>
+                        </div>
+                        <div class="flip-card-back p-5 flex flex-col justify-center rounded-xl bg-gradient-to-br from-indigo-900 to-indigo-950 text-white overflow-y-auto">
+                            <p class="text-sm leading-relaxed font-semibold text-teal-300">A-D-K-A-R</p>
+                            <p class="text-xs leading-relaxed mt-1 text-slate-100">Awareness, Desire, Knowledge, Ability, and Reinforcement (essential to solidify business adoption).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SEARCHABLE GLOSSARY ACCORDION -->
+        <section id="section-glossary" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-sky-50 text-sky-600 rounded-xl"><i class="fa-solid fa-book-open text-xl"></i></span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-950">2. Key Glossary & Terminology</h2>
+                            <p class="text-sm text-slate-500 mt-1">
+                                <span class="font-semibold text-primary-600"><i class="fa-solid fa-hand-pointer"></i> Interactive Task:</span> 
+                                Expand any term's accordion row to examine detailed workshop specifications. Search keywords to filter immediately.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Glossary Search Bar -->
+                    <div class="relative max-w-xs">
+                        <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Search terms..." class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 bg-slate-50 hover:bg-slate-100 transition">
+                        <span class="absolute left-3 top-2.5 text-slate-400 text-sm"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion Entries Grid -->
+            <div id="glossary-container" class="space-y-3">
+                <!-- Row 1 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Acceptance Criteria AC">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-sky-600 text-sm"></i> Acceptance Criteria (AC)
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Specific conditions and requirements that a software product or feature must meet to be accepted by a user or stakeholder. AC prevents scope creep and bridges the communication gap between business owners and development squads.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="ADKAR Model">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-sky-600 text-sm"></i> ADKAR Model
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A highly structured change management framework consisting of five individual sequential phases: <strong>Awareness</strong> (of the need to adapt), <strong>Desire</strong> (to participate and execute), <strong>Knowledge</strong> (of how to perform work), <strong>Ability</strong> (to successfully execute), and <strong>Reinforcement</strong> (to make certain the change endures).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="AI Project Lifecycle">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-spin text-sky-600 text-sm"></i> AI Project Lifecycle
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A structured, sequential six-step approach for planning and operationalizing artificial intelligence applications: <strong>Problem Definition</strong>, <strong>Data Acquisition</strong>, <strong>Model Development</strong>, <strong>Model Evaluation</strong>, <strong>Deployment</strong>, and finally <strong>MLOps</strong> (ongoing operations and proactive model maintenance).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="BDD Behavior-Driven Development">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-users-viewfinder text-sky-600 text-sm"></i> BDD (Behavior-Driven Development)
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A software engineering methodology that maps out operational behaviors from the customer’s target viewport using clear, human-readable semantic sentences with the foundational <code>Given / When / Then</code> structure.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Conformity Assessment">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-check text-sky-600 text-sm"></i> Conformity Assessment
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A mandatory legal demonstration audit defined under the EU AI Act to confirm that an AI system satisfies safety guidelines, data quality requirements, risk protocols, human-in-the-loop oversight, and cybersecurity expectations before deployment to the EU market.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 6 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Data Product">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-database text-sky-600 text-sm"></i> Data Product
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            An active, standalone operational artifact (e.g. an e-commerce recommendation model or spam block engine) whose main objective is identifying, transforming, classifying, or processing raw informational metrics to directly facilitate a customer outcome.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 7 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Definition of Done DoD">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-sky-600 text-sm"></i> Definition of Done (DoD)
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            An all-inclusive, project-wide, non-functional quality gate checklist (comprising items like testing coverage benchmarks, peer-review cycles, design approvals, and accessibility audits) that every standard task must check off before migrating into the completed registry.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 8 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="EU AI Act">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-gavel text-sky-600 text-sm"></i> EU AI Act
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Pioneering regulatory framework established by the European Union. It organizes AI systems based on threat risk categorization (Minimal, Limited, High, Unacceptable) and applies proportionate structural requirements to safeguard civil rights.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 9 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="High-Risk AI System">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-sky-600 text-sm"></i> High-Risk AI System
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            AI implementations (e.g. medical devices, biometric tagging, critical grid infrastructures) that present non-trivial potential threats to personal safety, environment, or human rights. They are strictly regulated, requiring active risk-mitigation portfolios and conformity audits.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 10 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Kotter's 8-Step Model">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-stairs text-sky-600 text-sm"></i> Kotter's 8-Step Model
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A strategic change methodology focused on rallying entire enterprises around operational updates. It begins with establishing a strong sense of urgency and progresses through building supportive alliances to anchoring changes deep within corporate behavior patterns.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 11 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Machine Learning Operations MLOps">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-gears text-sky-600 text-sm"></i> Machine Learning Operations (MLOps)
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            A pipeline engineering specialty combining model design, software engineering, and classic server infrastructure. MLOps automates key operational requirements: model building, continuous updates, system observability, metadata logging, and telemetry-triggered retraining.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 12 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Minimum Viable Product MVP">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-seedling text-sky-600 text-sm"></i> Minimum Viable Product (MVP)
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            The leanest version of an operational product built to solve a user's core problem. Its primary goal is gathering validated user feedback and functional metric logs to guide further investments.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Row 13 -->
+                <div class="glossary-item border border-slate-100 hover:border-slate-200 rounded-xl overflow-hidden transition" data-term="Notified Body">
+                    <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 bg-slate-50/60 hover:bg-slate-50 flex items-center justify-between transition focus:outline-none">
+                        <span class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-building-shield text-sky-600 text-sm"></i> Notified Body
+                        </span>
+                        <span class="text-slate-400 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="accordion-content hidden px-5 py-4 border-t border-slate-100 bg-white">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            An accredited independent third-party inspection agency officially designated to perform conformity assessments on High-Risk AI configurations under safety guidelines of the EU AI Act.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KEY TERM MATCH GAME -->
+        <section id="section-game" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="p-3 bg-amber-50 text-amber-600 rounded-xl"><i class="fa-solid fa-puzzle-piece text-xl"></i></span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-950">3. Glossary Matching Game</h2>
+                        <p class="text-sm text-slate-500 mt-1">
+                            <span class="font-semibold text-primary-600"><i class="fa-solid fa-hand-pointer"></i> Interactive Task:</span> 
+                            Match each key term to its definition. On desktop, drag a term and drop it onto its corresponding definition. On mobile, tap a term and then tap its matching definition.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matcher Board Area -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                <!-- Terms Column -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-tag"></i> Terms Portfolio
+                    </h3>
+                    <div id="game-terms-col" class="space-y-2">
+                        <!-- Populated programmatically -->
+                    </div>
+                </div>
+
+                <!-- Definitions Column -->
+                <div>
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-align-left"></i> Workshop Definitions
+                    </h3>
+                    <div id="game-defs-col" class="space-y-2">
+                        <!-- Populated programmatically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between mt-6 pt-6 border-t border-slate-100 gap-4">
+                <div class="text-slate-500 text-sm">
+                    Matched: <span id="match-score" class="font-bold text-primary-600">0</span> / 6 definitions
+                </div>
+                <button onclick="resetMatchGame()" class="text-primary-600 hover:text-primary-700 bg-primary-50 hover:bg-primary-100 px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Reset Match Game
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SHORT ANSWER WORKSPACE -->
+        <section id="section-short-answers" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-emerald-50 text-emerald-600 rounded-xl"><i class="fa-solid fa-pen-to-square text-xl"></i></span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-950">4. Short-Answer Quiz Simulator</h2>
+                            <p class="text-sm text-slate-500 mt-1">
+                                <span class="font-semibold text-primary-600"><i class="fa-solid fa-keyboard"></i> Interactive Task:</span> 
+                                Input your response (at least 15 characters) to unlock the official model answer key. Navigate the questions using the carousel indicators.
+                            </p>
+                        </div>
+                    </div>
+                    <span id="short-answer-progress" class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 shrink-0">
+                        Completed: 0/10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Carousel Question Block Wrapper -->
+            <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                <!-- Progress Line -->
+                <div class="w-full bg-slate-200 rounded-full h-1.5 mb-6">
+                    <div id="sa-carousel-progress-bar" class="bg-emerald-600 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Quiz Questions Form Blocks -->
+                <div class="space-y-4" id="sa-carousel-container">
+                    <!-- Q1 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition" id="qblock-1">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-1">
+                                    What is the definition and primary goal of a Minimum Viable Product (MVP) according to Eric Ries?
+                                </label>
+                                <textarea id="sa-input-1" oninput="validateShortAnswer(1)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-1">0 / 15 chars min</span>
+                                    <button id="sa-btn-1" disabled onclick="revealAnswer(1)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-1"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-1" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    An MVP is the simplest version of a new product that allows a team to collect the maximum amount of validated learning about customers with the least effort. Its primary goal is to start gathering real user feedback and data as quickly as possible to reduce upfront risk and investment.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-2">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-2">
+                                    Explain the three components of the "Given/When/Then" format used in Behavior-Driven Development (BDD).
+                                </label>
+                                <textarea id="sa-input-2" oninput="validateShortAnswer(2)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-2">0 / 15 chars min</span>
+                                    <button id="sa-btn-2" disabled onclick="revealAnswer(2)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-2"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-2" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    "Given" defines the initial context or preconditions of the user; "When" specifies the exact action the user takes; and "Then" articulates the expected outcome or feedback result. This framework, used in Behavior-Driven Development, ensures specificity and clarity in how a feature should behave.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-3">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-3">
+                                    What is the fundamental difference between a "data-driven" product and a "data product"?
+                                </label>
+                                <textarea id="sa-input-3" oninput="validateShortAnswer(3)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-3">0 / 15 chars min</span>
+                                    <button id="sa-btn-3" disabled onclick="revealAnswer(3)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-3"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-3" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    A data-driven product (like Netflix) uses data to support a platform, while a data product (like Netflix's recommendation algorithm) is a functional tool whose primary goal is to identify and classify information to solve a specific problem. AI MVP development is most closely related to creating data products that facilitate an end goal for the customer.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-4">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-4">
+                                    Under the EU AI Act, what is a "Conformity Assessment" and why is it required?
+                                </label>
+                                <textarea id="sa-input-4" oninput="validateShortAnswer(4)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-4">0 / 15 chars min</span>
+                                    <button id="sa-btn-4" disabled onclick="revealAnswer(4)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-4"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-4" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    It is a process used to demonstrate whether a high-risk AI system fulfills the requirements of the EU AI Act, such as risk management, data governance, and human oversight. It must be conducted before an AI system is placed on the market or whenever its intended purpose changes significantly.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-5">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">5</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-5">
+                                    Briefly describe the first and last stages of the six-step AI Project Lifecycle.
+                                </label>
+                                <textarea id="sa-input-5" oninput="validateShortAnswer(5)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-5">0 / 15 chars min</span>
+                                    <button id="sa-btn-5" disabled onclick="revealAnswer(5)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-5"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-5" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    The AI project lifecycle begins with "Problem Definition," where the specific business challenge or opportunity is clearly identified. It concludes with "Machine Learning Operations (MLOps)," which involves the ongoing monitoring, maintenance, and iteration of the model to ensure it remains fit for purpose after deployment.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-6">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">6</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-6">
+                                    How do Acceptance Criteria (AC) differ from the "Definition of Done" (DoD)?
+                                </label>
+                                <textarea id="sa-input-6" oninput="validateShortAnswer(6)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-6">0 / 15 chars min</span>
+                                    <button id="sa-btn-6" disabled onclick="revealAnswer(6)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-6"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-6" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    Acceptance Criteria focus on the specific functionality and behavior of a single feature to ensure it meets user expectations. In contrast, the Definition of Done is a broader, project-wide checklist that ensures all work meets general standards like code quality and design specifications before being considered complete.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-7">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">7</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-7">
+                                    What are the advantages of using off-the-shelf AI models when developing an MVP?
+                                </label>
+                                <textarea id="sa-input-7" oninput="validateShortAnswer(7)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-7">0 / 15 chars min</span>
+                                    <button id="sa-btn-7" disabled onclick="revealAnswer(7)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-7"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-7" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    Using ready-made models (like OpenAI or LangChain) speeds up the development process, allowing a team to launch an MVP in weeks rather than months. This approach enables the team to test hypotheses and gain market traction before committing heavy resources to training custom machine learning models.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-8">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">8</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-8">
+                                    What are the five stages of the ADKAR model used in change management?
+                                </label>
+                                <textarea id="sa-input-8" oninput="validateShortAnswer(8)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-8">0 / 15 chars min</span>
+                                    <button id="sa-btn-8" disabled onclick="revealAnswer(8)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-8"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-8" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    The five stages are Awareness (of the need for change), Desire (to participate in the change), Knowledge (of how to change), Ability (to implement the change), and Reinforcement (to ensure the change sticks).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-9">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">9</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-9">
+                                    In the context of the EU AI Act, what distinguishes "High-risk" AI systems from "Unacceptable risk" systems?
+                                </label>
+                                <textarea id="sa-input-9" oninput="validateShortAnswer(9)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-9">0 / 15 chars min</span>
+                                    <button id="sa-btn-9" disabled onclick="revealAnswer(9)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-9"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-9" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    High-risk AI systems are those that could cause significant harm to safety or fundamental rights (such as those used in critical infrastructure or biometrics) and are subject to strict regulations. Unacceptable risk systems are those considered a threat to people (such as social scoring by governments) and are entirely banned within the EU.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="p-5 border border-slate-100 rounded-2xl bg-white transition hidden" id="qblock-10">
+                        <div class="flex items-start gap-3">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold h-6 w-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">10</span>
+                            <div class="flex-grow">
+                                <label class="block font-bold text-slate-900 text-base" for="sa-input-10">
+                                    Why is "reinforcing change" a critical part of the AI project deployment process?
+                                </label>
+                                <textarea id="sa-input-10" oninput="validateShortAnswer(10)" rows="3" placeholder="Type your 2-3 sentence assessment here..." class="w-full mt-3 p-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-600 focus:bg-white bg-white transition"></textarea>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-xs text-slate-400" id="sa-counter-10">0 / 15 chars min</span>
+                                    <button id="sa-btn-10" disabled onclick="revealAnswer(10)" class="opacity-50 cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lock" id="sa-icon-10"></i> Reveal Model Answer
+                                    </button>
+                                </div>
+
+                                <div id="sa-ans-10" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-sm text-slate-800 leading-relaxed">
+                                    <p class="font-bold text-emerald-800 mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-info"></i> Model Answer:</p>
+                                    Reinforcement is necessary to sustain the adoption of an AI service and ensure it becomes part of the organizational culture even after the initial program ends. It involves tracking adoption rates, measuring performance improvements, and celebrating successes to build long-term confidence in the new system.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Handles for Short Answer Carousel -->
+                <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-200/60">
+                    <button onclick="prevSA()" id="sa-btn-prev" class="px-4 py-2 border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <span id="sa-carousel-counter" class="text-slate-500 text-sm font-medium">Question 1 of 10</span>
+                    <button onclick="nextSA()" id="sa-btn-next" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: MULTIPLE CHOICE CAROUSEL -->
+        <section id="section-mcq" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-3 bg-indigo-50 text-indigo-600 rounded-xl"><i class="fa-solid fa-circle-question text-xl"></i></span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-950">5. Multiple Choice Carousel</h2>
+                            <p class="text-sm text-slate-500 mt-1">
+                                <span class="font-semibold text-primary-600"><i class="fa-solid fa-hand-pointer"></i> Interactive Task:</span> 
+                                Cycle through the 10 scenario-based questions. Check hints if needed, make a choice, and view immediate explanation.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Score badge -->
+                    <span id="mcq-score-badge" class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1.5 rounded-full border border-indigo-100">
+                        Score: 0 / 10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Carousel Question Block Wrapper -->
+            <div class="relative bg-slate-50 rounded-2xl p-6 border border-slate-100">
+                <!-- Progress Line -->
+                <div class="w-full bg-slate-200 rounded-full h-1.5 mb-6">
+                    <div id="carousel-progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div id="mcq-carousel-container">
+                    <!-- Current question will be rendered dynamically here -->
+                </div>
+
+                <!-- Navigation Handles -->
+                <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-200/60">
+                    <button onclick="prevMCQ()" id="btn-prev" class="px-4 py-2 border border-slate-200 hover:bg-slate-100 text-slate-700 text-sm font-semibold rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <span id="carousel-counter" class="text-slate-500 text-sm font-medium">Question 1 of 10</span>
+                    <button onclick="nextMCQ()" id="btn-next" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5">
+                        Next <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONSOLIDATE & EXPORT -->
+        <section id="section-export" class="bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-2xl shadow-xl p-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(56,189,248,0.08),transparent_50%)]"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2 space-y-4">
+                    <span class="bg-primary-500/20 text-sky-300 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border border-sky-400/20">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> Progress Dashboard
+                    </span>
+                    <h2 class="text-3xl font-extrabold tracking-tight">Consolidate Your Learning Journey</h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Ready to lock in your learnings? Download your comprehensive summary containing all matched glossary definitions, written short answers, and multiple-choice scores as a single, beautifully compiled study report.
+                    </p>
+                    
+                    <!-- Progress Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <span class="text-slate-400 text-xs font-medium block uppercase tracking-wider">Matching Matrix</span>
+                            <span class="text-2xl font-extrabold text-teal-400 mt-1 block" id="dashboard-match">0 / 6 Matched</span>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                            <span class="text-slate-400 text-xs font-medium block uppercase tracking-wider">Short Answers Submitted</span>
+                            <span class="text-2xl font-extrabold text-amber-400 mt-1 block" id="dashboard-sa">0 / 10 Written</span>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-xl p-4 col-span-2 sm:col-span-1">
+                            <span class="text-slate-400 text-xs font-medium block uppercase tracking-wider">MCQ Success Bench</span>
+                            <span class="text-2xl font-extrabold text-indigo-400 mt-1 block" id="dashboard-mcq">0 / 10 Correct</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4 text-center lg:text-left flex flex-col justify-between h-full">
+                    <div>
+                        <h4 class="text-lg font-bold">Generate PDF Dossier</h4>
+                        <p class="text-xs text-slate-400 mt-1">Export your structured responses and study milestones into a premium portable digital catalog.</p>
+                    </div>
+                    <button onclick="exportToPDF()" class="w-full bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-primary-950/40 flex items-center justify-center gap-2 mt-4">
+                        <i class="fa-solid fa-file-pdf text-lg"></i> Compile & Download PDF
+                    </button>
+                    <p class="text-[10px] text-slate-500 text-center">Export actions utilize locally rendered PDF streams to guarantee secure data processing.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-8 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-slate-700">AI Minimum Viable Products & Acceptance Criteria Workshop</p>
+            <p>Designed and Compiled by <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:underline inline-flex items-center gap-1">Anmoal Thethi <i class="fa-brands fa-linkedin text-xs"></i></a></p>
+            <p class="text-xs text-slate-400">&copy; 2026. All rights reserved. Interactive Learning Canvas Portal.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE WORKBOOK JS LOGIC -->
+    <script>
+        // --- 1. GLOBALS & STATE CONFIG ---
+        const GLOSSARY_ITEMS = [
+            { id: "ac", term: "Acceptance Criteria (AC)", def: "Specific conditions and requirements that a software product or feature must meet to be accepted by a user or stakeholder." },
+            { id: "adkar", term: "ADKAR Model", def: "A change management framework consisting of Awareness, Desire, Knowledge, Ability, and Reinforcement." },
+            { id: "lifecycle", term: "AI Project Lifecycle", def: "A six-stage structured approach to AI development: Problem Definition, Data Acquisition, Model Development, Model Evaluation, Deployment, and MLOps." },
+            { id: "bdd", term: "BDD", def: "A development practice that uses the Given/When/Then format to define the behavior of a system from the user's perspective." },
+            { id: "conformity", term: "Conformity Assessment", def: "A mandatory process under the EU AI Act to prove a high-risk AI system meets legal requirements before being marketed." },
+            { id: "dataprod", term: "Data Product", def: "A functional component or tool (like a spam filter) that uses data to facilitate an end goal and provide specific value." },
+            { id: "dod", term: "Definition of Done (DoD)", def: "A project-wide checklist of non-functional standards (e.g., code quality) required for a task to be considered complete." },
+            { id: "act", term: "EU AI Act", def: "European Union legislation that categorizes AI systems by risk level and imposes regulations to protect fundamental rights." },
+            { id: "highrisk", term: "High-Risk AI System", def: "AI applications that could significantly impact safety or human rights, requiring strict transparency and governance." },
+            { id: "kotter", term: "Kotter's 8-Step Model", def: "A change management framework focused on creating urgency, building coalitions, and anchoring changes in organizational culture." },
+            { id: "mlops", term: "MLOps", def: "The final stage of the AI lifecycle involving real-time monitoring, logging, and proactive maintenance of a deployed model." },
+            { id: "mvp", term: "Minimum Viable Product (MVP)", def: "The simplest functional version of a product used to validate core concepts and gather user feedback with minimal effort." },
+            { id: "notified", term: "Notified Body", def: "An independent third-party entity authorized to perform conformity assessments for high-risk AI systems under the EU AI Act." },
+            { id: "scope", term: "Scope Creep", def: "The tendency for a project's requirements to increase over time, often mitigated by clearly defined Acceptance Criteria." },
+            { id: "uat", term: "UAT", def: "The final stage of testing where real users interact with the system to ensure it functions as expected in their daily environment." }
+        ];
+
+        const MCQ_QUESTIONS = [
+            {
+                num: 1,
+                title: "The Core Concept of an MVP",
+                q: "Henrik Kniberg's visual metaphor contrasts the traditional \"Waterfall\" approach with an Iterative/Incremental approach to highlight the difference between building components and building what?",
+                options: [
+                    { key: "A", val: "A perfect final product" },
+                    { key: "B", val: "Functional value" },
+                    { key: "C", val: "Complex engineering architectures" },
+                    { key: "D", val: "Artificial Intelligence algorithms" }
+                ],
+                hint: "Think about what a user actually gets out of the product, rather than the pieces used to assemble it.",
+                ans: "B",
+                feedback: "The Kniberg visual explicitly highlights the difference between building isolated components (like a steering wheel) and building functional value that a customer can actually use."
+            },
+            {
+                num: 2,
+                title: "Understanding the \"Waterfall\" Failure",
+                q: "In the \"Not like this...\" (Waterfall) section of the Kniberg illustration, why is the customer unhappy during the first three stages?",
+                options: [
+                    { key: "A", val: "The product is too expensive." },
+                    { key: "B", val: "The project is moving too fast for them to test it." },
+                    { key: "C", val: "They receive useless parts, like a wheel and an axle, meaning they cannot use the product until the very end." },
+                    { key: "D", val: "They wanted a motorcycle but are getting a car." }
+                ],
+                hint: "Consider what you can actually do with a single car tire.",
+                ans: "C",
+                feedback: "In a traditional Waterfall approach, the customer receives unusable components in the early stages, leaving them unsatisfied because their core need isn't being met until the final stage."
+            },
+            {
+                num: 3,
+                title: "The \"Job to be Done\"",
+                q: "When applying an Agile Mindset to product development, teams should focus on the \"job to be done\" rather than just the final specs. In Kniberg's transportation metaphor, what is the core \"job to be done\"?",
+                options: [
+                    { key: "A", val: "Having a vehicle with four wheels." },
+                    { key: "B", val: "Getting from point A to point B." },
+                    { key: "C", val: "Experiencing a luxury ride." },
+                    { key: "D", val: "Building an engine." }
+                ],
+                hint: "Why does the customer want the vehicle in the first place?",
+                ans: "B",
+                feedback: "An Agile mindset focuses on the core need of the user; in this case, the core need is transportation (getting from A to B), which a skateboard can accomplish just as a car can."
+            },
+            {
+                num: 4,
+                title: "The Skateboard vs. The Car",
+                q: "In the \"Like this!\" (Iterative) approach, why is delivering a skateboard in stage one considered a success?",
+                options: [
+                    { key: "A", val: "It fulfills the core need of transportation and delivers usable functional value as soon as possible." },
+                    { key: "B", val: "It proves the engineering team knows how to build wheels." },
+                    { key: "C", val: "It requires the exact same materials as the final car." },
+                    { key: "D", val: "The customer actually never wanted a car." }
+                ],
+                hint: "Look at the key takeaways regarding \"Early Value.\"",
+                ans: "A",
+                feedback: "Delivering a skateboard successfully provides early value by giving the user something usable immediately, which satisfies their underlying need for transportation."
+            },
+            {
+                num: 5,
+                title: "The Power of Feedback Loops",
+                q: "According to the Kniberg MVP model, how does delivering early, usable versions of a product impact the development cycle?",
+                options: [
+                    { key: "A", val: "It delays the final release date significantly." },
+                    { key: "B", val: "It frustrates the customer because the product is incomplete." },
+                    { key: "C", val: "It allows the team to use early versions to learn what the customer actually needs." },
+                    { key: "D", val: "It eliminates the need for any future updates." }
+                ],
+                hint: "How might a customer's reaction to riding a scooter influence how you build the motorcycle?",
+                ans: "C",
+                feedback: "Feedback loops are a key takeaway from the iterative approach; by giving the customer early versions, teams can gather real-world feedback to guide the evolution of the product."
+            },
+            {
+                num: 6,
+                title: "Scoping an AI MVP",
+                q: "Connecting Agile concepts to the AI Break Out Room (BOR) Activity, what is the most critical task when defining the scope boundaries of an AI MVP?",
+                options: [
+                    { key: "A", val: "Including every possible feature the stakeholder requests." },
+                    { key: "B", val: "Distinguishing between essential features that deliver immediate value and future \"nice-to-have\" additions." },
+                    { key: "C", val: "Ensuring the AI model is 100% accurate before launch." },
+                    { key: "D", val: "Delaying data acquisition until the user interface is completely built." }
+                ],
+                hint: "Think about how the \"skateboard\" was built before the \"car.\"",
+                ans: "B",
+                feedback: "Ruthless scope management involves focusing only on what is strictly necessary to solve the core business problem (the MVP), preventing scope creep and allowing for rapid delivery of value."
+            },
+            {
+                num: 7,
+                title: "The Role of Acceptance Criteria in AI",
+                q: "During the BOR activity, you are tasked with writing robust acceptance criteria for early AI project phases. What is the primary purpose of this?",
+                options: [
+                    { key: "A", val: "To guarantee the project will be approved by the engineering team without questions." },
+                    { key: "B", val: "To replace the need for human testing." },
+                    { key: "C", val: "To ensure the project is strategically aligned, technically viable, and backed by quality data before wasting engineering hours." },
+                    { key: "D", val: "To generate generic LLM responses." }
+                ],
+                hint: "What bridges the gap between business strategy and data science execution?",
+                ans: "C",
+                feedback: "Robust acceptance criteria act as measurable performance metrics, ensuring that business alignment, data compliance, and technical viability are all confirmed before major resources are spent."
+            },
+            {
+                num: 8,
+                title: "Managing \"AI Hype\"",
+                q: "How does the principle of \"Early Value\" from Kniberg's Agile framework help AI Product Managers combat \"AI Hype\"?",
+                options: [
+                    { key: "A", val: "By promising stakeholders a fully autonomous AI system by the end of the year." },
+                    { key: "B", val: "By focusing on streamlined interfaces and minimum necessary integrations to deliver rapid business value, rather than getting bogged down in engineering complexity." },
+                    { key: "C", val: "By adopting a Waterfall approach to ensure every possible AI feature is planned out." },
+                    { key: "D", val: "By hiding the project's data dependencies from leadership." }
+                ],
+                hint: "AI hype often promises a \"flying car.\" How do we ground those expectations?",
+                ans: "B",
+                feedback: "Combating AI hype requires managing expectations and delivering immediate, tangible business value (a \"skateboard\" or a basic recommendation engine) rather than overpromising complex, distant solutions."
+            },
+            {
+                num: 9,
+                title: "AI-Augmented Leadership",
+                q: "When utilizing an LLM to draft project requirements during the BOR activity, what is the recommended approach for an AI Champion?",
+                options: [
+                    { key: "A", val: "Copy and paste the LLM's output directly into the final documentation." },
+                    { key: "B", val: "Refuse to use the LLM to prove human superiority." },
+                    { key: "C", val: "Treat the AI as an oracle that cannot be questioned." },
+                    { key: "D", val: "Treat the AI as a collaborative drafting partner, critically evaluating and refining its generic responses to fit specific business constraints." }
+                ],
+                hint: "Consider the gold standard for modern workflow productivity.",
+                ans: "D",
+                feedback: "The activity emphasizes modeling \"AI-Augmented\" leadership, which involves leveraging the LLM for first drafts but using human domain expertise and critical evaluation to refine the outputs."
+            },
+            {
+                num: 10,
+                title: "Translating the Metaphor to AI Deployment",
+                q: "If an AI team builds a data pipeline (stage 1), trains a standalone model without an interface (stage 2), and integrates it into a backend no one can access (stage 3) before finally launching an app (stage 4), which approach are they using?",
+                options: [
+                    { key: "A", val: "The \"Like this!\" Iterative Approach." },
+                    { key: "B", val: "The \"Not like this...\" Waterfall Approach." },
+                    { key: "C", val: "The Skateboard-to-Car Strategy." },
+                    { key: "D", val: "The \"Job to be done\" framework." }
+                ],
+                hint: "Are the users getting anything functional in stages 1, 2, or 3?",
+                ans: "B",
+                feedback: "This represents the traditional Waterfall approach where the customer receives useless, non-functional \"components\" during the early stages and cannot actually use the AI until the very end of the cycle."
+            }
+        ];
+
+        let mcqCurrentIdx = 0;
+        let mcqSelectedAnswers = Array(MCQ_QUESTIONS.length).fill(null); // stores key chosen (A, B, C, D)
+        let activeShortAnswersCount = 0;
+        let shortAnswersUnlocked = Array(11).fill(false); // index 1-10
+        let saCurrentIdx = 0; // index 0-9 for short answer questions 1-10
+
+        // --- Game matching state variables ---
+        let selectedGameTermId = null;
+        let selectedGameDefId = null;
+        let completedMatches = [];
+
+        // --- 2. INITIALIZATION ON WINDOW LOAD ---
+        window.onload = function() {
+            renderMCQ();
+            renderSACarousel();
+            initMatchGame();
+            updateGlobalDashboard();
+        }
+
+        // --- 3. TOAST NOTIFICATION UTILITY ---
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast-container');
+            const icon = document.getElementById('toast-icon');
+            const msgEl = document.getElementById('toast-message');
+
+            msgEl.innerText = message;
+            if (isSuccess) {
+                icon.className = "fa-solid fa-circle-check text-teal-400";
+            } else {
+                icon.className = "fa-solid fa-triangle-exclamation text-rose-500";
+            }
+
+            toast.classList.remove('hidden');
+            // Force reflow
+            void toast.offsetWidth;
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Auto hide
+            setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast-container');
+            toast.classList.add('translate-y-10', 'opacity-0');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- 4. FLASHCARD FLIP INTERACTION ---
+        function toggleFlip(cardElement) {
+            cardElement.classList.toggle('flipped');
+        }
+
+        // --- 5. ACCORDION CONTROL & FILTER ---
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.fa-chevron-down');
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.parentElement.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.parentElement.classList.remove('rotate-180');
+            }
+        }
+
+        function filterGlossary() {
+            const query = document.getElementById('glossary-search').value.toLowerCase();
+            const items = document.querySelectorAll('.glossary-item');
+
+            items.forEach(item => {
+                const termValue = item.getAttribute('data-term').toLowerCase();
+                if (termValue.includes(query)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        // --- 6. MATCH GAME LOGIC (DRAG/DROP & TAP TO MATCH) ---
+        function initMatchGame() {
+            // Select 6 terms at random to make game exciting
+            const shuffled = [...GLOSSARY_ITEMS].sort(() => 0.5 - Math.random());
+            const activeSet = shuffled.slice(0, 6);
+
+            const termColumn = document.getElementById('game-terms-col');
+            const defColumn = document.getElementById('game-defs-col');
+
+            termColumn.innerHTML = '';
+            defColumn.innerHTML = '';
+
+            completedMatches = [];
+            selectedGameTermId = null;
+            selectedGameDefId = null;
+            document.getElementById('match-score').innerText = '0';
+
+            // Shuffled subsets to present terms separate from definitions
+            const termsToRender = [...activeSet].sort(() => 0.5 - Math.random());
+            const defsToRender = [...activeSet].sort(() => 0.5 - Math.random());
+
+            termsToRender.forEach(item => {
+                const termEl = document.createElement('div');
+                termEl.className = "p-3.5 bg-white border border-slate-200 rounded-xl cursor-grab hover:bg-slate-50 active:cursor-grabbing transition font-bold text-slate-800 text-sm shadow-sm flex justify-between items-center";
+                termEl.id = `game-term-${item.id}`;
+                termEl.draggable = true;
+                termEl.innerHTML = `
+                    <span>${item.term}</span>
+                    <i class="fa-solid fa-grip-vertical text-slate-400"></i>
+                `;
+
+                // Drag Events
+                termEl.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedGameTermId = item.id;
+                    termEl.classList.add('opacity-50', 'border-indigo-500');
+                });
+                termEl.addEventListener('dragend', () => {
+                    termEl.classList.remove('opacity-50', 'border-indigo-500');
+                });
+
+                // Mobile/Tap Trigger Events
+                termEl.addEventListener('click', () => {
+                    if (completedMatches.includes(item.id)) return;
+                    
+                    // Reset styling of all siblings
+                    document.querySelectorAll('[id^="game-term-"]').forEach(el => el.classList.remove('bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100'));
+                    
+                    if (selectedGameTermId === item.id) {
+                        selectedGameTermId = null;
+                    } else {
+                        selectedGameTermId = item.id;
+                        termEl.classList.add('bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100');
+                        evaluateTapMatch();
+                    }
+                });
+
+                termColumn.appendChild(termEl);
+            });
+
+            defsToRender.forEach(item => {
+                const defEl = document.createElement('div');
+                defEl.className = "p-3.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition text-xs text-slate-600 shadow-sm leading-relaxed min-h-[4.5rem] flex items-center cursor-pointer";
+                defEl.id = `game-def-${item.id}`;
+                // Inject the definition text inside the definition card block!
+                defEl.innerHTML = `<span>${item.def}</span>`;
+
+                // Drag/Drop Over Events
+                defEl.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    if (!completedMatches.includes(item.id)) {
+                        defEl.classList.add('bg-slate-100', 'border-dashed', 'border-slate-400');
+                    }
+                });
+                defEl.addEventListener('dragleave', () => {
+                    defEl.classList.remove('bg-slate-100', 'border-dashed', 'border-slate-400');
+                });
+                defEl.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    defEl.classList.remove('bg-slate-100', 'border-dashed', 'border-slate-400');
+                    const droppedTermId = e.dataTransfer.getData('text/plain');
+                    handleMatchCheck(droppedTermId, item.id);
+                });
+
+                // Tap triggers
+                defEl.addEventListener('click', () => {
+                    if (completedMatches.includes(item.id)) return;
+
+                    document.querySelectorAll('[id^="game-def-"]').forEach(el => el.classList.remove('bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100'));
+
+                    if (selectedGameDefId === item.id) {
+                        selectedGameDefId = null;
+                    } else {
+                        selectedGameDefId = item.id;
+                        defEl.classList.add('bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100');
+                        evaluateTapMatch();
+                    }
+                });
+
+                defColumn.appendChild(defEl);
+            });
+        }
+
+        function evaluateTapMatch() {
+            if (selectedGameTermId && selectedGameDefId) {
+                handleMatchCheck(selectedGameTermId, selectedGameDefId);
+            }
+        }
+
+        function handleMatchCheck(termId, defId) {
+            if (termId === defId) {
+                // Correct match
+                completedMatches.push(termId);
+                const termNode = document.getElementById(`game-term-${termId}`);
+                const defNode = document.getElementById(`game-def-${defId}`);
+                const matchedObj = GLOSSARY_ITEMS.find(g => g.id === termId);
+
+                // Update styling
+                termNode.className = "p-3.5 bg-teal-50 border border-teal-300 text-teal-800 rounded-xl text-sm font-bold shadow-sm flex justify-between items-center transition opacity-60";
+                termNode.innerHTML = `<span>${matchedObj.term}</span> <i class="fa-solid fa-circle-check text-teal-600"></i>`;
+                termNode.draggable = false;
+
+                defNode.className = "p-3.5 bg-teal-50 border border-teal-300 text-teal-700 text-xs rounded-xl shadow-sm flex justify-between items-center transition opacity-60";
+                defNode.innerHTML = `<span>${matchedObj.def}</span> <i class="fa-solid fa-circle-check text-teal-600 shrink-0 ml-2"></i>`;
+
+                selectedGameTermId = null;
+                selectedGameDefId = null;
+
+                const scoreSpan = document.getElementById('match-score');
+                scoreSpan.innerText = completedMatches.length;
+
+                showToast(`Correct match! Keep up the great pace.`);
+                updateGlobalDashboard();
+
+                if (completedMatches.length === 6) {
+                    showToast("Congratulations! You matched all target glossary elements correctly! 🎯");
+                }
+            } else {
+                // Wrong match attempt
+                if (selectedGameTermId && selectedGameDefId) {
+                    const termNode = document.getElementById(`game-term-${selectedGameTermId}`);
+                    const defNode = document.getElementById(`game-def-${selectedGameDefId}`);
+
+                    termNode.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+                    defNode.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+
+                    showToast(`Incorrect match pairing. Try again!`, false);
+
+                    setTimeout(() => {
+                        termNode.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-900', 'bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100');
+                        defNode.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-900', 'bg-indigo-50', 'border-indigo-600', 'ring-2', 'ring-indigo-100');
+                    }, 1200);
+
+                    selectedGameTermId = null;
+                    selectedGameDefId = null;
+                }
+            }
+        }
+
+        function resetMatchGame() {
+            initMatchGame();
+            updateGlobalDashboard();
+            showToast("Matching game reshuffled and reset.");
+        }
+
+        // --- 7. SHORT ANSWER CONTROL & VALIDATION ---
+        function validateShortAnswer(qNum) {
+            const input = document.getElementById(`sa-input-${qNum}`);
+            const counter = document.getElementById(`sa-counter-${qNum}`);
+            const btn = document.getElementById(`sa-btn-${qNum}`);
+            const icon = document.getElementById(`sa-icon-${qNum}`);
+
+            const textLength = input.value.trim().length;
+
+            if (textLength >= 15) {
+                counter.innerText = `${textLength} characters (Requirement Met!)`;
+                counter.className = "text-xs text-emerald-600 font-medium";
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                icon.className = "fa-solid fa-lock-open animate-bounce";
+            } else {
+                counter.innerText = `${textLength} / 15 chars min`;
+                counter.className = "text-xs text-slate-400";
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                icon.className = "fa-solid fa-lock";
+            }
+        }
+
+        // --- SHORT ANSWER REVEAL ANSWER WORKFLOW ---
+        function revealAnswer(qNum) {
+            const ansBlock = document.getElementById(`sa-ans-${qNum}`);
+            const btn = document.getElementById(`sa-btn-${qNum}`);
+            const containerBlock = document.getElementById(`qblock-${qNum}`);
+
+            ansBlock.classList.toggle('hidden');
+
+            if (!ansBlock.classList.contains('hidden')) {
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> Hide Model Answer`;
+                if (!shortAnswersUnlocked[qNum]) {
+                    shortAnswersUnlocked[qNum] = true;
+                    activeShortAnswersCount++;
+                    document.getElementById('short-answer-progress').innerText = `Completed: ${activeShortAnswersCount}/10`;
+                    containerBlock.classList.add('border-emerald-300', 'bg-emerald-50/10');
+                    updateGlobalDashboard();
+                }
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-lock-open"></i> Reveal Model Answer`;
+            }
+        }
+
+        // --- SHORT ANSWER CAROUSEL NAVIGATION ---
+        function renderSACarousel() {
+            for (let i = 1; i <= 10; i++) {
+                const qBlock = document.getElementById(`qblock-${i}`);
+                if (i === (saCurrentIdx + 1)) {
+                    qBlock.classList.remove('hidden');
+                } else {
+                    qBlock.classList.add('hidden');
+                }
+            }
+            document.getElementById('sa-carousel-counter').innerText = `Question ${saCurrentIdx + 1} of 10`;
+            document.getElementById('sa-carousel-progress-bar').style.width = `${((saCurrentIdx + 1) / 10) * 100}%`;
+
+            // Previous Button config
+            const prevBtn = document.getElementById('sa-btn-prev');
+            prevBtn.disabled = saCurrentIdx === 0;
+            prevBtn.style.opacity = saCurrentIdx === 0 ? '0.5' : '1';
+
+            // Next Button config
+            const nextBtn = document.getElementById('sa-btn-next');
+            if (saCurrentIdx === 9) {
+                nextBtn.innerHTML = `MCQ Section <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.className = "px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5";
+            } else {
+                nextBtn.innerHTML = `Next <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5";
+            }
+        }
+
+        function prevSA() {
+            if (saCurrentIdx > 0) {
+                saCurrentIdx--;
+                renderSACarousel();
+            }
+        }
+
+        function nextSA() {
+            if (saCurrentIdx < 9) {
+                saCurrentIdx++;
+                renderSACarousel();
+            } else {
+                showToast("Short Answer Quiz complete! Heading to the MCQ Carousel...");
+                window.location.hash = "#section-mcq";
+            }
+        }
+
+        // --- 8. MCQ CAROUSEL CONTROL ---
+        function renderMCQ() {
+            const container = document.getElementById('mcq-carousel-container');
+            const data = MCQ_QUESTIONS[mcqCurrentIdx];
+            const previousSelected = mcqSelectedAnswers[mcqCurrentIdx];
+
+            let optionsHtml = '';
+            data.options.forEach(opt => {
+                let optionStyle = "border-slate-200 bg-white hover:bg-slate-100 hover:border-slate-300";
+                let statusBadge = '';
+
+                if (previousSelected !== null) {
+                    if (opt.key === data.ans) {
+                        // Correct option style
+                        optionStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-2 ring-emerald-100";
+                        statusBadge = `<span class="bg-emerald-500 text-white rounded-full h-5 w-5 flex items-center justify-center text-xs shadow"><i class="fa-solid fa-check"></i></span>`;
+                    } else if (opt.key === previousSelected) {
+                        // User chose this option and it was wrong
+                        optionStyle = "border-rose-400 bg-rose-50 text-rose-950 ring-2 ring-rose-100";
+                        statusBadge = `<span class="bg-rose-500 text-white rounded-full h-5 w-5 flex items-center justify-center text-xs shadow"><i class="fa-solid fa-xmark"></i></span>`;
+                    } else {
+                        // Unselected and incorrect options should look disabled/inert
+                        optionStyle = "border-slate-200 bg-white opacity-60 cursor-default";
+                    }
+                }
+
+                optionsHtml += `
+                    <button onclick="selectMCQOption('${opt.key}')" ${previousSelected !== null ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border flex items-center justify-between transition-all duration-200 ${optionStyle}">
+                        <div class="flex items-center gap-3">
+                            <span class="h-8 w-8 rounded-lg bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center border border-slate-200/50 shrink-0">
+                                ${opt.key}
+                            </span>
+                            <span class="text-sm font-medium leading-relaxed">${opt.val}</span>
+                        </div>
+                        ${statusBadge}
+                    </button>
+                `;
+            });
+
+            // Is the feedback panel visible?
+            const feedbackVisible = previousSelected !== null;
+
+            container.innerHTML = `
+                <div class="space-y-4 transition-all duration-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full w-fit">
+                            Scenario Area: ${data.title}
+                        </span>
+                        <button onclick="toggleHint()" class="text-primary-600 hover:text-primary-700 font-semibold text-xs transition flex items-center gap-1.5 w-fit">
+                            <i class="fa-solid fa-lightbulb animate-pulse"></i> Reveal Question Hint
+                        </button>
+                    </div>
+
+                    <!-- Hint Block -->
+                    <div id="mcq-hint-block" class="hidden p-4 rounded-xl bg-amber-50/60 border border-amber-200/50 text-xs text-amber-900 leading-relaxed">
+                        <p class="font-bold mb-1 flex items-center gap-1"><i class="fa-solid fa-circle-question"></i> Strategical Hint:</p>
+                        ${data.hint}
+                    </div>
+
+                    <h3 class="text-slate-900 font-bold text-lg leading-snug mt-2">
+                        ${data.q}
+                    </h3>
+
+                    <div class="grid grid-cols-1 gap-3 mt-4">
+                        ${optionsHtml}
+                    </div>
+
+                    <!-- Feedback block -->
+                    <div id="mcq-feedback-block" class="${feedbackVisible ? '' : 'hidden'} p-4 rounded-xl bg-indigo-50 border border-indigo-100 text-sm leading-relaxed text-slate-800 mt-5 shadow-sm">
+                        <p class="font-bold text-indigo-900 mb-1 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-info"></i> Explanation & Concept Insight:
+                        </p>
+                        ${data.feedback}
+                    </div>
+                </div>
+            `;
+
+            // Adjust navigation states
+            document.getElementById('carousel-counter').innerText = `Question ${mcqCurrentIdx + 1} of 10`;
+            document.getElementById('carousel-progress-bar').style.width = `${((mcqCurrentIdx + 1) / 10) * 100}%`;
+            document.getElementById('btn-prev').disabled = mcqCurrentIdx === 0;
+            document.getElementById('btn-prev').style.opacity = mcqCurrentIdx === 0 ? '0.5' : '1';
+
+            if (mcqCurrentIdx === MCQ_QUESTIONS.length - 1) {
+                document.getElementById('btn-next').innerHTML = `Complete Session <i class="fa-solid fa-circle-check"></i>`;
+                document.getElementById('btn-next').className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5";
+            } else {
+                document.getElementById('btn-next').innerHTML = `Next <i class="fa-solid fa-arrow-right"></i>`;
+                document.getElementById('btn-next').className = "px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition shadow flex items-center gap-1.5";
+            }
+        }
+
+        function toggleHint() {
+            const hint = document.getElementById('mcq-hint-block');
+            hint.classList.toggle('hidden');
+        }
+
+        function selectMCQOption(chosenKey) {
+            if (mcqSelectedAnswers[mcqCurrentIdx] !== null) return; // already answered
+
+            mcqSelectedAnswers[mcqCurrentIdx] = chosenKey;
+            
+            const currentQuestion = MCQ_QUESTIONS[mcqCurrentIdx];
+            const isCorrect = chosenKey === currentQuestion.ans;
+
+            if (isCorrect) {
+                showToast("Perfect! That response is entirely correct.");
+            } else {
+                showToast("Incorrect selection. Read the concept feedback below.", false);
+            }
+
+            renderMCQ();
+            updateMCQScore();
+            updateGlobalDashboard();
+        }
+
+        function updateMCQScore() {
+            let correctCount = 0;
+            mcqSelectedAnswers.forEach((ans, idx) => {
+                if (ans === MCQ_QUESTIONS[idx].ans) correctCount++;
+            });
+            document.getElementById('mcq-score-badge').innerText = `Score: ${correctCount} / 10`;
+        }
+
+        function prevMCQ() {
+            if (mcqCurrentIdx > 0) {
+                mcqCurrentIdx--;
+                renderMCQ();
+            }
+        }
+
+        function nextMCQ() {
+            if (mcqCurrentIdx < MCQ_QUESTIONS.length - 1) {
+                mcqCurrentIdx++;
+                renderMCQ();
+            } else {
+                // Completed carousel trigger
+                showToast("Excellent workspace progress! Head to the bottom to compile your report.");
+                window.location.hash = "#section-export";
+            }
+        }
+
+        // --- 9. GLOBAL MONITORING PANEL ---
+        function updateGlobalDashboard() {
+            // Match game calculations
+            const matchScore = completedMatches.length;
+            document.getElementById('dashboard-match').innerText = `${matchScore} / 6 Matched`;
+
+            // Short Answers calculations
+            document.getElementById('dashboard-sa').innerText = `${activeShortAnswersCount} / 10 Written`;
+
+            // MCQ calculations
+            let correctCount = 0;
+            let attemptedCount = 0;
+            mcqSelectedAnswers.forEach((ans, idx) => {
+                if (ans !== null) attemptedCount++;
+                if (ans === MCQ_QUESTIONS[idx].ans) correctCount++;
+            });
+            document.getElementById('dashboard-mcq').innerText = `${correctCount} / 10 Correct`;
+        }
+
+        // --- 10. PDF REPORT BUILDER & EXPORTER ---
+        function exportToPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'pt',
+                format: 'a4'
+            });
+
+            // Set global document metadata
+            doc.setProperties({
+                title: "AI MVPs and Acceptance Criteria Workshop Study Dossier",
+                author: "Anmoal Thethi",
+                subject: "AI Product Management Study Guide Summary",
+                creator: "Canvas Engine PDF compiler"
+            });
+
+            let currentY = 50;
+            const marginX = 54;
+            const maxLineWidth = 487; // A4 standard readable bounds (595 - 54*2)
+
+            // Dynamic Styling Helper Functions
+            const writeTitle = (text) => {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(18);
+                doc.setTextColor(30, 41, 59); // Slate-800
+                doc.text(text, marginX, currentY);
+                currentY += 24;
+            };
+
+            const writeSubheading = (text) => {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(13);
+                doc.setTextColor(37, 99, 235); // Blue-600
+                doc.text(text, marginX, currentY);
+                currentY += 18;
+            };
+
+            const writeText = (text, isItalic = false) => {
+                doc.setFont("helvetica", isItalic ? "italic" : "normal");
+                doc.setFontSize(10);
+                doc.setTextColor(71, 85, 105); // Slate-600
+                const splitText = doc.splitTextToSize(text, maxLineWidth);
+                
+                // Page overflow guard
+                if (currentY + (splitText.length * 15) > 780) {
+                    doc.addPage();
+                    currentY = 50;
+                }
+                
+                doc.text(splitText, marginX, currentY);
+                currentY += (splitText.length * 14) + 8;
+            };
+
+            const drawDivider = () => {
+                doc.setDrawColor(226, 232, 240); // Slate-200
+                doc.line(marginX, currentY, marginX + maxLineWidth, currentY);
+                currentY += 16;
+            };
+
+            // 1. Cover Header
+            doc.setFillColor(30, 41, 59); // Slate-800 deep background
+            doc.rect(0, 0, 595, 140, 'F');
+            
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.setTextColor(255, 255, 255);
+            doc.text("AI MVPs & Acceptance Criteria", marginX, 55);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(12);
+            doc.setTextColor(186, 230, 253); // Sky-200
+            doc.text("A Comprehensive Active Study Guide & Session Portfolio", marginX, 80);
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10);
+            doc.setTextColor(255, 255, 255);
+            doc.text(`Completed by: Anmoal Thethi (https://www.linkedin.com/in/anmoal-singh-thethi/)`, marginX, 110);
+
+            currentY = 170;
+
+            // 2. Metrics Score Dashboard Block
+            writeSubheading("STUDENT PERFORMANCE METRICS PORTFOLIO");
+            
+            let matchedTotal = completedMatches.length;
+            let mcqTotalCorrect = 0;
+            let mcqTotalAttempted = 0;
+            mcqSelectedAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    mcqTotalAttempted++;
+                    if (ans === MCQ_QUESTIONS[idx].ans) mcqTotalCorrect++;
+                }
+            });
+
+            writeText("Glossary Terms Matched Successfully: " + matchedTotal + " of 6");
+            writeText("Short-Answer Reflection Simulations Answered: " + activeShortAnswersCount + " of 10");
+            writeText("Multiple Choice Carousel Evaluation: " + mcqTotalCorrect + " correct answers out of " + mcqTotalAttempted + " attempted questions.");
+
+            drawDivider();
+
+            // 3. Short Answers Module
+            writeTitle("Part 1: Short-Answer Reflection Dossier");
+            writeText("Includes student-submitted entries alongside certified benchmark definitions.");
+
+            const saAnswersBackup = [
+                "An MVP is the simplest version of a new product that allows a team to collect the maximum amount of validated learning about customers with the least effort. Its primary goal is to start gathering real user feedback and data as quickly as possible to reduce upfront risk and investment.",
+                "\"Given\" defines the initial context or preconditions of the user; \"When\" specifies the exact action the user takes; and \"Then\" articulates the expected outcome or feedback result. This framework, used in Behavior-Driven Development, ensures specificity and clarity in how a feature should behave.",
+                "A data-driven product (like Netflix) uses data to support a platform, while a data product (like Netflix's recommendation algorithm) is a functional tool whose primary goal is to identify and classify information to solve a specific problem. AI MVP development is most closely related to creating data products that facilitate an end goal for the customer.",
+                "It is a process used to demonstrate whether a high-risk AI system fulfills the requirements of the EU AI Act, such as risk management, data governance, and human oversight. It must be conducted before an AI system is placed on the market or whenever its intended purpose changes significantly.",
+                "The AI project lifecycle begins with \"Problem Definition,\" where the specific business challenge or opportunity is clearly identified. It concludes with \"Machine Learning Operations (MLOps),\" which involves the ongoing monitoring, maintenance, and iteration of the model to ensure it remains fit for purpose after deployment.",
+                "Acceptance Criteria focus on the specific functionality and behavior of a single feature to ensure it meets user expectations. In contrast, the Definition of Done is a broader, project-wide checklist that ensures all work meets general standards like code quality and design specifications before being considered complete.",
+                "Using ready-made models (like OpenAI or LangChain) speeds up the development process, allowing a team to launch an MVP in weeks rather than months. This approach enables the team to test hypotheses and gain market traction before committing heavy resources to training custom machine learning models.",
+                "The five stages are Awareness (of the need for change), Desire (to participate in the change), Knowledge (of how to change), Ability (to implement the change), and Reinforcement (to ensure the change sticks).",
+                "High-risk AI systems are those that could cause significant harm to safety or fundamental rights (such as those used in critical infrastructure or biometrics) and are subject to strict regulations. Unacceptable risk systems are those considered a threat to people (such as social scoring by governments) and are entirely banned within the EU.",
+                "Reinforcement is necessary to sustain the adoption of an AI service and ensure it becomes part of the organizational culture even after the initial program ends. It involves tracking adoption rates, measuring performance improvements, and celebrating successes to build long-term confidence in the new system."
+            ];
+
+            for (let i = 1; i <= 10; i++) {
+                const qLabel = "Question " + i + ": " + document.querySelector("#qblock-" + i + " label").innerText;
+                const userResponse = document.getElementById("sa-input-" + i).value.trim() || "No response recorded in active portal study workspace.";
+                const modelResponse = saAnswersBackup[i - 1];
+
+                writeSubheading(qLabel);
+                doc.setFont("helvetica", "bold");
+                writeText("Student Work Submission:");
+                writeText(userResponse, true);
+                
+                doc.setFont("helvetica", "bold");
+                writeText("Model Benchmark Standard:");
+                writeText(modelResponse);
+                
+                if (i !== 10) drawDivider();
+            }
+
+            // New Page for MCQ Section
+            doc.addPage();
+            currentY = 50;
+
+            // 4. Multiple Choice Portfolio
+            writeTitle("Part 2: Multiple-Choice Scenario Evaluation Portfolio");
+            writeText("Comprehensive analysis of completed scenario evaluations performed on Kniberg's transportation metaphor.");
+
+            MCQ_QUESTIONS.forEach((item, idx) => {
+                const chosen = mcqSelectedAnswers[idx];
+                const statusStr = chosen === null ? "NOT ATTEMPTED" : (chosen === item.ans ? "PASSED (CORRECT)" : "FAILED (CHOSE: " + chosen + ")");
+
+                writeSubheading("Question " + item.num + ": " + item.title);
+                writeText("Question Scenario: " + item.q);
+                writeText("Evaluation Status: " + statusStr);
+                writeText("Feedback Matrix Detail: " + item.feedback);
+                
+                if (idx !== MCQ_QUESTIONS.length - 1) drawDivider();
+            });
+
+            // Save PDF Stream
+            doc.save("AI_MVPs_and_Acceptance_Criteria_Study_Dossier.pdf");
+            showToast("Your interactive study dossier PDF was generated and downloaded successfully! 🚀");
+        }
+    </script>
+</body>
+</html>
